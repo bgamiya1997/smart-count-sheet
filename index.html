@@ -8,10 +8,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <style>
-    * { box-sizing: border-box; }
+- { box-sizing: border-box; }
     body { 
-      background: #020608; 
-      color: #f1f5f9; 
+      background: #040b14; 
+      color: #f8fafc; 
       font-family: 'Inter', sans-serif; 
       margin: 0; 
       padding: 30px 15px; 
@@ -19,7 +19,7 @@
       position: relative; 
     }
     
-    /* Waterfall Background Image */
+    /* Realistic Winter Night, Aurora, Snowfall & Reindeer Sleigh Canvas */
     #bg-canvas { 
       position: fixed; 
       top: 0; 
@@ -37,19 +37,18 @@
       left: 0; 
       width: 100%; 
       height: 100%;
-      /* Updated Background Image URL */
-      background: linear-gradient(180deg, rgba(2, 6, 8, 0.82) 0%, rgba(2, 6, 8, 0.65) 50%, rgba(2, 6, 8, 0.90) 100%),
-                  url('https://galgamuwaa.wordpress.com/wp-content/uploads/2024/05/kawanthissa.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(255, 244, 214, 0.14), transparent 35%),
+        radial-gradient(circle at 22% 20%, rgba(16, 185, 129, 0.12), transparent 45%),
+        radial-gradient(circle at 75% 75%, rgba(185, 28, 28, 0.12), transparent 50%),
+        linear-gradient(180deg, #030912 0%, #081829 52%, #040c16 100%);
       z-index: -2; 
       pointer-events: none; 
-      animation: waterPulse 14s ease-in-out infinite alternate;
+      animation: winterAtmosphere 16s ease-in-out infinite alternate;
     }
-    @keyframes waterPulse { 
-      0% { transform: scale(1); filter: brightness(0.9) contrast(1.1); } 
-      100% { transform: scale(1.04); filter: brightness(1.05) contrast(1.2); } 
+    @keyframes winterAtmosphere { 
+      0% { filter: brightness(0.96) contrast(1.04); } 
+      100% { filter: brightness(1.05) contrast(1.10); } 
     }
     
     .header-container { text-align: center; margin-bottom: 45px; position: relative; z-index: 2; }
@@ -60,22 +59,32 @@
       letter-spacing: 10px; 
       margin: 0; 
       text-transform: uppercase; 
-      background: linear-gradient(45deg, #00f5d4 0%, #38ef7d 25%, #11998e 50%, #f3e5ab 75%, #00f5d4 100%); 
-      background-size: 400% auto; 
+      background: linear-gradient(90deg, #ffffff 0%, #fde68a 24%, #f87171 50%, #fde68a 76%, #ffffff 100%); 
+      background-size: 300% auto; 
       -webkit-background-clip: text; 
       -webkit-text-fill-color: transparent; 
-      animation: futuristicColorShift 8s ease infinite; 
-      filter: drop-shadow(0 2px 25px rgba(0, 245, 212, 0.4)); 
+      animation: festiveShimmer 7s linear infinite; 
+      filter: drop-shadow(0 4px 24px rgba(253, 230, 138, 0.28)); 
     }
-    @keyframes futuristicColorShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-    .subtitle { font-family: 'Space Grotesk', sans-serif; font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 6px; margin-top: 12px; font-weight: 600; opacity: 0.9; }
+    @keyframes festiveShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    .subtitle { 
+      font-family: 'Space Grotesk', sans-serif; 
+      font-size: 11px; 
+      color: #e2e8f0; 
+      text-transform: uppercase; 
+      letter-spacing: 6px; 
+      margin-top: 12px; 
+      font-weight: 600; 
+      opacity: 0.88; 
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    }
 
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 45px; max-width: 1400px; margin-left: auto; margin-right: auto; position: relative; z-index: 2; }
     .card { 
-      background: rgba(3, 14, 18, 0.55); 
-      backdrop-filter: blur(20px); 
-      -webkit-backdrop-filter: blur(20px);
-      border-radius: 16px; 
+      background: linear-gradient(145deg, rgba(12, 27, 44, 0.68), rgba(6, 15, 26, 0.78)); 
+      backdrop-filter: blur(22px); 
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 18px; 
       padding: 16px 20px; 
       position: relative; 
       display: flex; 
@@ -84,34 +93,48 @@
       align-items: center; 
       text-align: center; 
       height: 110px; 
-      border: 1.5px solid rgba(255, 255, 255, 0.12); 
+      border: 1px solid rgba(255, 255, 255, 0.16); 
+      border-top: 1.5px solid rgba(255, 255, 255, 0.35);
       transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
       cursor: pointer; 
       overflow: hidden; 
-      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), inset 0 1px 12px rgba(255, 255, 255, 0.08);
     }
-    .card:hover { transform: translateY(-8px) scale(1.02); border-color: rgba(0, 245, 212, 0.4); }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      opacity: 0.7;
+    }
+    .card:hover { 
+      transform: translateY(-7px) scale(1.015); 
+      border-color: rgba(253, 230, 138, 0.55); 
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(253, 230, 138, 0.16);
+    }
     
-    .card.top { border-color: rgba(212, 175, 55, 0.4); box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.1), 0 15px 35px rgba(0,0,0,0.6); }
-    .card.top::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% -20%, rgba(212, 175, 55, 0.3), transparent 70%); pointer-events: none; }
+    .card.top { border-color: rgba(245, 158, 11, 0.48); box-shadow: inset 0 0 24px rgba(245, 158, 11, 0.12), 0 18px 40px rgba(0,0,0,0.65); }
+    .card.top::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% -20%, rgba(251, 191, 36, 0.25), transparent 70%); pointer-events: none; }
     
-    .card.bottom { border-color: rgba(255, 51, 102, 0.4); box-shadow: inset 0 0 20px rgba(255, 51, 102, 0.1), 0 15px 35px rgba(0,0,0,0.6); }
-    .card.bottom::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% -20%, rgba(255, 51, 102, 0.3), transparent 70%); pointer-events: none; }
+    .card.bottom { border-color: rgba(225, 29, 72, 0.48); box-shadow: inset 0 0 24px rgba(225, 29, 72, 0.12), 0 18px 40px rgba(0,0,0,0.65); }
+    .card.bottom::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% -20%, rgba(244, 63, 94, 0.25), transparent 70%); pointer-events: none; }
     
-    .card.progress-box { border-color: rgba(0, 245, 212, 0.4); box-shadow: inset 0 0 20px rgba(0, 245, 212, 0.1), 0 15px 35px rgba(0,0,0,0.6); }
-    .card.progress-box::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% -20%, rgba(0, 245, 212, 0.3), transparent 70%); pointer-events: none; }
+    .card.progress-box { border-color: rgba(16, 185, 129, 0.48); box-shadow: inset 0 0 24px rgba(16, 185, 129, 0.12), 0 18px 40px rgba(0,0,0,0.65); }
+    .card.progress-box::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% -20%, rgba(52, 211, 153, 0.24), transparent 70%); pointer-events: none; }
 
-    .card-label { font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 6px; position: relative; z-index: 2; }
-    .card-val { font-size: 24px; font-weight: 800; color: #ffffff; font-family: 'Space Grotesk', sans-serif; position: relative; z-index: 2; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+    .card-label { font-size: 10px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 6px; position: relative; z-index: 2; }
+    .card-val { font-size: 24px; font-weight: 800; color: #ffffff; font-family: 'Space Grotesk', sans-serif; position: relative; z-index: 2; text-shadow: 0 2px 12px rgba(255,255,255,0.22); }
 
     .table-container { 
-      background: rgba(3, 14, 18, 0.65); 
-      backdrop-filter: blur(25px); 
-      -webkit-backdrop-filter: blur(25px);
-      border: 1px solid rgba(255, 255, 255, 0.12); 
+      background: linear-gradient(180deg, rgba(9, 21, 36, 0.74) 0%, rgba(5, 13, 24, 0.84) 100%); 
+      backdrop-filter: blur(26px); 
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.15); 
+      border-top: 1.5px solid rgba(255, 255, 255, 0.3);
       border-radius: 20px; 
       overflow-x: auto; 
-      box-shadow: 0 30px 60px rgba(0,0,0,0.85); 
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), inset 0 1px 15px rgba(255, 255, 255, 0.06); 
       max-width: 1600px; 
       margin-left: auto; 
       margin-right: auto; 
@@ -120,16 +143,25 @@
     }
     table { width: 100%; border-collapse: collapse; min-width: 1400px; }
     
-    th, td { border: 1px solid rgba(255, 255, 255, 0.08); padding: 15px 12px; text-align: center; }
+    th, td { border: 1px solid rgba(255, 255, 255, 0.07); padding: 15px 12px; text-align: center; }
     
-    th { font-family: 'Space Grotesk', sans-serif; background: rgba(1, 10, 14, 0.85); color: #00f5d4; font-size: 12px; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid rgba(0, 245, 212, 0.5); letter-spacing: 1px; }
-    td { font-size: 13px; font-weight: 500; color: #e2e8f0; background: rgba(3, 14, 18, 0.3); }
+    th { 
+      font-family: 'Space Grotesk', sans-serif; 
+      background: linear-gradient(180deg, rgba(17, 36, 58, 0.94), rgba(10, 23, 38, 0.96)); 
+      color: #fde68a; 
+      font-size: 12px; 
+      font-weight: 700; 
+      text-transform: uppercase; 
+      border-bottom: 2px solid rgba(225, 29, 72, 0.65); 
+      letter-spacing: 1px; 
+    }
+    td { font-size: 13px; font-weight: 500; color: #e2e8f0; background: rgba(6, 15, 26, 0.32); transition: background 0.25s ease; }
     
-    tr:hover td { background: rgba(0, 245, 212, 0.12) !important; color: #ffffff; border-color: rgba(0, 245, 212, 0.3); }
+    tr:hover td { background: rgba(253, 230, 138, 0.10) !important; color: #ffffff; border-color: rgba(253, 230, 138, 0.25); }
     
     .num-col { font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
-    .se-negative { color: #ff3366; font-weight: 700; font-family: 'Space Grotesk', sans-serif; text-shadow: 0 0 8px rgba(255, 51, 102, 0.4); }
-    .se-positive { color: #2ecc71; font-weight: 700; font-family: 'Space Grotesk', sans-serif; text-shadow: 0 0 8px rgba(46, 204, 113, 0.4); }
+    .se-negative { color: #fb7185; font-weight: 700; font-family: 'Space Grotesk', sans-serif; text-shadow: 0 0 10px rgba(251, 113, 133, 0.35); }
+    .se-positive { color: #34d399; font-weight: 700; font-family: 'Space Grotesk', sans-serif; text-shadow: 0 0 10px rgba(52, 211, 153, 0.35); }
     .status-emoji { font-size: 20px; }
 
     .particle-fx { position: fixed; pointer-events: none; z-index: 99999; font-size: 32px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); animation: fallAndSpin 3.5s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
@@ -139,7 +171,19 @@
       100% { transform: translateY(105vh) translateX(calc(var(--x-offset) * 2)) scale(0.6) rotate(720deg); opacity: 0; } 
     }
 
-    .footer-credits { text-align: center; font-size: 11px; color: #00f5d4; margin-top: 50px; padding: 20px; letter-spacing: 3px; text-transform: uppercase; font-weight: bold; text-shadow: 0 0 15px rgba(0, 245, 212, 0.6); }
+    .footer-credits { 
+      text-align: center; 
+      font-size: 11px; 
+      color: #fde68a; 
+      margin-top: 50px; 
+      padding: 20px; 
+      letter-spacing: 3px; 
+      text-transform: uppercase; 
+      font-weight: bold; 
+      text-shadow: 0 2px 14px rgba(253, 230, 138, 0.45); 
+      position: relative; 
+      z-index: 2; 
+    }
   </style>
 </head>
 <body>
@@ -346,40 +390,468 @@
       setTimeout(() => p.remove(), 3500);
     }
 
-    /* Floating Water Mist & Soft Lights Overlay Canvas */
-    const canvas = document.getElementById('bg-canvas'); const ctx = canvas.getContext('2d');
-    let spaceElements = [];
-    
+    /* Hyper-Realistic Winter Wonderland, Aurora, Snowfall & Reindeer Sleigh Engine */
+    const canvas = document.getElementById('bg-canvas'); 
+    const ctx = canvas.getContext('2d');
+    let snowflakes = [];
+    let stars = [];
+    let sparkles = [];
+    let pineTrees = [];
+    let auroraTime = 0;
+
+    let sleighTeam = {
+      x: -360,
+      baseY: 160,
+      speed: 1.35,
+      phase: 0
+    };
+
+    function buildScenery() {
+      stars = [];
+      for (let i = 0; i < 95; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * (canvas.height * 0.62),
+          r: Math.random() * 1.4 + 0.3,
+          twinkleSpeed: 0.015 + Math.random() * 0.03,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      pineTrees = [];
+      const treeCount = Math.ceil(canvas.width / 48) + 4;
+      for (let i = 0; i < treeCount; i++) {
+        pineTrees.push({
+          x: i * 48 + (Math.random() * 22 - 11),
+          height: 55 + Math.random() * 65,
+          width: 24 + Math.random() * 16,
+          shade: Math.random() * 0.4 + 0.6
+        });
+      }
+    }
+
+    function drawBackgroundLandscape() {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // 1. Twinkling Winter Stars
+      stars.forEach(s => {
+        s.phase += s.twinkleSpeed;
+        const alpha = 0.25 + Math.abs(Math.sin(s.phase)) * 0.65;
+        ctx.fillStyle = `rgba(255, 250, 235, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 2. Subtle Northern Lights (Aurora Borealis)
+      auroraTime += 0.008;
+      ctx.save();
+      const auroraGrad = ctx.createLinearGradient(0, h * 0.05, w, h * 0.42);
+      auroraGrad.addColorStop(0, 'rgba(16, 185, 129, 0)');
+      auroraGrad.addColorStop(0.3, 'rgba(16, 185, 129, 0.07)');
+      auroraGrad.addColorStop(0.6, 'rgba(56, 189, 248, 0.06)');
+      auroraGrad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+      ctx.fillStyle = auroraGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.35);
+      for (let x = 0; x <= w; x += 60) {
+        const y = h * 0.22 + Math.sin(x * 0.004 + auroraTime) * 28 + Math.cos(x * 0.008 - auroraTime) * 16;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(w, h * 0.45);
+      ctx.lineTo(0, h * 0.45);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // 3. Realistic Full Moon with Atmospheric Halo
+      const moonX = w * 0.82;
+      const moonY = h * 0.16;
+      const moonHalo = ctx.createRadialGradient(moonX, moonY, 18, moonX, moonY, 170);
+      moonHalo.addColorStop(0, 'rgba(255, 248, 225, 0.32)');
+      moonHalo.addColorStop(0.35, 'rgba(226, 232, 240, 0.10)');
+      moonHalo.addColorStop(1, 'rgba(226, 232, 240, 0)');
+      ctx.fillStyle = moonHalo;
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 170, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fffbeb';
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 26, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4. Distant Snow-Capped Mountain Silhouettes
+      ctx.fillStyle = 'rgba(11, 26, 44, 0.72)';
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, h * 0.76);
+      ctx.lineTo(w * 0.16, h * 0.63);
+      ctx.lineTo(w * 0.32, h * 0.74);
+      ctx.lineTo(w * 0.52, h * 0.59);
+      ctx.lineTo(w * 0.71, h * 0.72);
+      ctx.lineTo(w * 0.88, h * 0.61);
+      ctx.lineTo(w, h * 0.73);
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // Closer Ridge
+      ctx.fillStyle = 'rgba(7, 18, 32, 0.88)';
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, h * 0.83);
+      ctx.lineTo(w * 0.24, h * 0.71);
+      ctx.lineTo(w * 0.45, h * 0.81);
+      ctx.lineTo(w * 0.68, h * 0.69);
+      ctx.lineTo(w * 0.91, h * 0.79);
+      ctx.lineTo(w, h * 0.75);
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // 5. Snow-Dusted Pine Forest Along Bottom Horizon
+      pineTrees.forEach(tree => {
+        const baseY = h - 8;
+        const tiers = 4;
+        for (let t = 0; t < tiers; t++) {
+          const tierRatio = t / tiers;
+          const tierTopY = baseY - tree.height + (tierRatio * tree.height * 0.55);
+          const tierBottomY = tierTopY + (tree.height * 0.45);
+          const halfW = (tree.width * 0.5) * (0.45 + tierRatio * 0.65);
+
+          ctx.fillStyle = `rgba(5, 16, 26, ${0.85 * tree.shade})`;
+          ctx.beginPath();
+          ctx.moveTo(tree.x, tierTopY);
+          ctx.lineTo(tree.x - halfW, tierBottomY);
+          ctx.lineTo(tree.x + halfW, tierBottomY);
+          ctx.closePath();
+          ctx.fill();
+
+          // Subtle snow cap on pine branches
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.14)';
+          ctx.beginPath();
+          ctx.moveTo(tree.x, tierTopY);
+          ctx.lineTo(tree.x - halfW * 0.55, tierTopY + (tierBottomY - tierTopY) * 0.45);
+          ctx.lineTo(tree.x + halfW * 0.55, tierTopY + (tierBottomY - tierTopY) * 0.45);
+          ctx.closePath();
+          ctx.fill();
+        }
+      });
+
+      // Soft snowy ground mist
+      const groundGrad = ctx.createLinearGradient(0, h - 45, 0, h);
+      groundGrad.addColorStop(0, 'rgba(226, 232, 240, 0)');
+      groundGrad.addColorStop(1, 'rgba(226, 232, 240, 0.16)');
+      ctx.fillStyle = groundGrad;
+      ctx.fillRect(0, h - 45, w, 45);
+    }
+
+    function drawRealisticReindeer(x, y, scale, stridePhase, isRudolph) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      const gallop = Math.sin(stridePhase);
+      const counterGallop = Math.cos(stridePhase);
+
+      // Silhouette body with rim moonlight
+      ctx.fillStyle = '#0c192c';
+      ctx.strokeStyle = 'rgba(253, 230, 138, 0.38)';
+      ctx.lineWidth = 1.1;
+
+      // Back Legs (articulated)
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = '#0c192c';
+
+      // Far back leg
+      ctx.beginPath();
+      ctx.moveTo(-14, 4);
+      ctx.lineTo(-19 - gallop * 6, 12);
+      ctx.lineTo(-25 - gallop * 8, 19);
+      ctx.stroke();
+
+      // Near back leg
+      ctx.beginPath();
+      ctx.moveTo(-11, 5);
+      ctx.lineTo(-15 + gallop * 6, 13);
+      ctx.lineTo(-20 + gallop * 8, 20);
+      ctx.stroke();
+
+      // Far front leg
+      ctx.beginPath();
+      ctx.moveTo(11, 4);
+      ctx.lineTo(17 + counterGallop * 7, 11);
+      ctx.lineTo(23 + counterGallop * 9, 16);
+      ctx.stroke();
+
+      // Near front leg
+      ctx.beginPath();
+      ctx.moveTo(14, 4);
+      ctx.lineTo(20 - counterGallop * 6, 12);
+      ctx.lineTo(26 - counterGallop * 7, 18);
+      ctx.stroke();
+
+      // Torso (anatomical curve)
+      ctx.fillStyle = '#0e1e34';
+      ctx.beginPath();
+      ctx.moveTo(-18, -2);
+      ctx.bezierCurveTo(-10, -8, 6, -7, 16, -4);
+      ctx.bezierCurveTo(18, 2, 14, 7, 6, 7);
+      ctx.bezierCurveTo(-4, 7, -14, 6, -18, 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 250, 230, 0.32)';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+
+      // Tail
+      ctx.beginPath();
+      ctx.moveTo(-18, -2);
+      ctx.lineTo(-23, -5);
+      ctx.lineTo(-20, 1);
+      ctx.closePath();
+      ctx.fill();
+
+      // Neck & Head
+      ctx.beginPath();
+      ctx.moveTo(11, -4);
+      ctx.quadraticCurveTo(17, -12, 20, -17);
+      ctx.lineTo(28, -14);
+      ctx.quadraticCurveTo(29, -11, 26, -10);
+      ctx.lineTo(19, -8);
+      ctx.lineTo(16, 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Detailed Multi-Point Antlers
+      ctx.strokeStyle = 'rgba(253, 230, 138, 0.65)';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(19, -16);
+      ctx.quadraticCurveTo(15, -24, 11, -29);
+      ctx.moveTo(16, -22);
+      ctx.lineTo(19, -26);
+      ctx.moveTo(14, -25);
+      ctx.lineTo(10, -26);
+
+      ctx.moveTo(21, -16);
+      ctx.quadraticCurveTo(21, -25, 19, -30);
+      ctx.moveTo(21, -22);
+      ctx.lineTo(25, -25);
+      ctx.stroke();
+
+      // Rudolph's Glowing Red Nose
+      if (isRudolph) {
+        const noseGlow = ctx.createRadialGradient(28.5, -12.5, 0.5, 28.5, -12.5, 14);
+        noseGlow.addColorStop(0, 'rgba(255, 50, 80, 0.95)');
+        noseGlow.addColorStop(0.4, 'rgba(255, 30, 60, 0.45)');
+        noseGlow.addColorStop(1, 'rgba(255, 30, 60, 0)');
+        ctx.fillStyle = noseGlow;
+        ctx.beginPath();
+        ctx.arc(28.5, -12.5, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ff2a55';
+        ctx.beginPath();
+        ctx.arc(28.5, -12.5, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function drawSantaSleighAndTeam() {
+      sleighTeam.x += sleighTeam.speed;
+      sleighTeam.phase += 0.11;
+
+      if (sleighTeam.x > canvas.width + 420) {
+        sleighTeam.x = -420;
+        sleighTeam.baseY = canvas.height * (0.14 + Math.random() * 0.22);
+      }
+
+      const baseX = sleighTeam.x;
+      const baseY = sleighTeam.baseY + Math.sin(sleighTeam.phase * 0.35) * 14;
+
+      // Spawn golden stardust trail behind sleigh
+      if (Math.random() < 0.75) {
+        sparkles.push({
+          x: baseX - 25 + (Math.random() * 16 - 8),
+          y: baseY + 6 + (Math.random() * 12 - 6),
+          vx: -0.6 - Math.random() * 0.8,
+          vy: (Math.random() - 0.5) * 0.5,
+          life: 1.0,
+          size: Math.random() * 2.2 + 0.8
+        });
+      }
+
+      // Draw & update golden stardust trail
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const sp = sparkles[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.life -= 0.018;
+        if (sp.life <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = `rgba(253, 224, 71, ${sp.life * 0.75})`;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw Sleigh Silhouette with Gold Runners
+      ctx.save();
+      ctx.translate(baseX, baseY);
+
+      // Gold Sleigh Runner
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.8)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-26, 14);
+      ctx.lineTo(24, 14);
+      ctx.quadraticCurveTo(33, 14, 34, 7);
+      ctx.moveTo(-14, 14);
+      ctx.lineTo(-12, 7);
+      ctx.moveTo(12, 14);
+      ctx.lineTo(14, 7);
+      ctx.stroke();
+
+      // Sleigh Body
+      ctx.fillStyle = '#0c192c';
+      ctx.strokeStyle = 'rgba(253, 230, 138, 0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-24, -6);
+      ctx.quadraticCurveTo(-22, 8, -10, 8);
+      ctx.lineTo(18, 8);
+      ctx.quadraticCurveTo(26, 8, 25, -2);
+      ctx.quadraticCurveTo(16, 1, 6, 0);
+      ctx.quadraticCurveTo(-6, -1, -14, -9);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Santa Silhouette & Gift Sack
+      ctx.fillStyle = '#0a1526';
+      ctx.beginPath();
+      ctx.arc(-11, -6, 7.5, 0, Math.PI * 2); // Gift sack
+      ctx.fill();
+
+      // Santa torso & hat
+      ctx.beginPath();
+      ctx.arc(4, -5, 6.5, 0, Math.PI * 2);
+      ctx.arc(5, -13, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(2, -15);
+      ctx.lineTo(9, -15);
+      ctx.lineTo(2, -21);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+
+      // Reindeer positions (3 pairs leading the sleigh)
+      const deerPositions = [
+        { dx: 78,  dy: -4,  scale: 0.72, phaseOffset: 0.4, rudolph: false },
+        { dx: 92,  dy: 4,   scale: 0.78, phaseOffset: 0.0, rudolph: false },
+        { dx: 145, dy: -8,  scale: 0.74, phaseOffset: 1.5, rudolph: false },
+        { dx: 160, dy: 1,   scale: 0.80, phaseOffset: 1.1, rudolph: false },
+        { dx: 215, dy: -11, scale: 0.76, phaseOffset: 2.6, rudolph: false },
+        { dx: 232, dy: -2,  scale: 0.84, phaseOffset: 2.2, rudolph: true }
+      ];
+
+      // Golden Reins connecting sleigh to reindeers
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.32)';
+      ctx.lineWidth = 0.9;
+      deerPositions.forEach(d => {
+        const dY = baseY + d.dy + Math.sin(sleighTeam.phase + d.phaseOffset) * 5;
+        ctx.beginPath();
+        ctx.moveTo(baseX + 16, baseY - 2);
+        ctx.quadraticCurveTo(baseX + d.dx * 0.5, baseY + 6, baseX + d.dx, dY);
+        ctx.stroke();
+      });
+
+      // Draw each reindeer
+      deerPositions.forEach(d => {
+        const dY = baseY + d.dy + Math.sin(sleighTeam.phase + d.phaseOffset) * 5;
+        drawRealisticReindeer(baseX + d.dx, dY, d.scale, sleighTeam.phase + d.phaseOffset, d.rudolph);
+      });
+    }
+
     function initSpace() {
-      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-      spaceElements = [];
-      for(let i=0; i<80; i++) {
-        spaceElements.push({ 
-          type: 'mist', 
-          x: Math.random()*canvas.width, 
-          y: Math.random()*canvas.height, 
-          r: Math.random()*2 + 0.5, 
-          o: Math.random(), 
-          speedY: 0.2 + Math.random()*0.5 
+      canvas.width = window.innerWidth; 
+      canvas.height = window.innerHeight;
+      buildScenery();
+
+      snowflakes = [];
+      // 3 Depth Layers of Realistic Snowflakes
+      for (let i = 0; i < 160; i++) {
+        const layer = i < 90 ? 0 : (i < 140 ? 1 : 2); // 0: far, 1: mid, 2: near bokeh
+        snowflakes.push({
+          layer: layer,
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: layer === 0 ? (Math.random() * 1.2 + 0.6) : (layer === 1 ? (Math.random() * 2.0 + 1.4) : (Math.random() * 3.4 + 2.5)),
+          opacity: layer === 0 ? (0.25 + Math.random() * 0.25) : (layer === 1 ? (0.45 + Math.random() * 0.3) : (0.18 + Math.random() * 0.22)),
+          speedY: layer === 0 ? (0.35 + Math.random() * 0.45) : (layer === 1 ? (0.8 + Math.random() * 0.8) : (1.5 + Math.random() * 1.1)),
+          windDrift: (Math.random() - 0.35) * (0.3 + layer * 0.25),
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.015 + Math.random() * 0.02
         });
       }
     }
     
     function drawSpace() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      spaceElements.forEach(el => {
-        el.y += el.speedY;
-        if(el.y > canvas.height) el.y = -10;
-        ctx.fillStyle = `rgba(0, 245, 212, ${0.2 + Math.sin(el.y * 0.01) * 0.15})`;
-        ctx.beginPath(); 
-        ctx.arc(el.x, el.y, el.r, 0, Math.PI*2); 
-        ctx.fill();
+
+      // 1. Render Realistic Winter Sky, Moon, Mountains & Pine Forest
+      drawBackgroundLandscape();
+
+      // 2. Render Santa's Sleigh & Reindeer Team in the Sky
+      drawSantaSleighAndTeam();
+
+      // 3. Render Multi-Layered Realistic Snowfall
+      snowflakes.forEach(flake => {
+        flake.y += flake.speedY;
+        flake.swayPhase += flake.swaySpeed;
+        flake.x += flake.windDrift + Math.sin(flake.swayPhase) * (0.25 + flake.layer * 0.2);
+
+        if (flake.y > canvas.height + 10) {
+          flake.y = -10;
+          flake.x = Math.random() * canvas.width;
+        }
+        if (flake.x > canvas.width + 10) flake.x = -10;
+        if (flake.x < -10) flake.x = canvas.width + 10;
+
+        if (flake.layer === 2) {
+          // Soft out-of-focus foreground bokeh snowflake
+          const grad = ctx.createRadialGradient(flake.x, flake.y, 0, flake.x, flake.y, flake.r * 1.8);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${flake.opacity})`);
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.r * 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(248, 250, 252, ${flake.opacity})`;
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
       });
+
       requestAnimationFrame(drawSpace);
     }
     
     window.addEventListener('resize', initSpace);
-    initSpace(); drawSpace();
+    initSpace(); 
+    drawSpace();
 
     window.onload = () => { 
       sendVisitorLogToTelegram();
